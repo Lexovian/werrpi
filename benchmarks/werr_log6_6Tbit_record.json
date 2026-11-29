@@ -1,0 +1,122 @@
+{
+  "schema": "werr-log6-record-v1",
+  "timestamp_utc": "2026-11-28T16:46:16.282932+00:00",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "cpu_logical_threads": 32,
+  "hex_pos": 1500000000000,
+  "bit_pos": 6000000000000,
+  "decimal_depth_equivalent": 1806179973983.9,
+  "primary": {
+    "hex_pos": 1500000000000,
+    "bit_pos": 6000000000000,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_modexps": 5000000000114,
+    "elapsed_sec": 2376.0314,
+    "modexps_per_sec": 2104349293.8,
+    "constants": {
+      "ln(2)": "DE88285F7D8234FF4CF79632CD5C16",
+      "ln(3)": "7DEE7C6BAD525E1C7B74ED7F9AFF08",
+      "ln(5)": "CB1CE342860B2340DFF327B7C27A6F",
+      "ln(6)": "5C76A4CB2AD4931BC86C83B2685B1E",
+      "ln(7)": "88A93D54744EB25000010BEBDD22F2",
+      "ln(10)": "A9A50BA2038D58402CEABDEA8FD685"
+    },
+    "gpu_telemetry": {
+      "sample_count": 1140,
+      "avg_power_w": 82.43,
+      "peak_power_w": 90.56,
+      "avg_temp_c": 86.1,
+      "peak_temp_c": 88.2,
+      "avg_sm_mhz": 2477.9,
+      "peak_sm_mhz": 2550.0,
+      "avg_gpu_util_pct": 99.9
+    }
+  },
+  "shifted_verify": {
+    "hex_pos": 1500000000001,
+    "bit_pos": 6000000000004,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_modexps": 5000000000117,
+    "elapsed_sec": 2430.2275,
+    "modexps_per_sec": 2057420563.1,
+    "constants": {
+      "ln(2)": "E88285F7D8234FF4CF798C1A2999B4",
+      "ln(3)": "DEE7C6BAD525E1C7B74F155DB00429",
+      "ln(5)": "B1CE342860B2340DFF32CD56D390EB",
+      "ln(6)": "C76A4CB2AD4931BC86C8A177D99DDD",
+      "ln(7)": "8A93D54744EB250000112BE15EF5E4",
+      "ln(10)": "9A50BA2038D58402CEAC5970FD2A9F"
+    },
+    "gpu_telemetry": {
+      "sample_count": 1166,
+      "avg_power_w": 79.83,
+      "peak_power_w": 87.54,
+      "avg_temp_c": 86.2,
+      "peak_temp_c": 88.3,
+      "avg_sm_mhz": 2455.0,
+      "peak_sm_mhz": 2550.0,
+      "avg_gpu_util_pct": 100.0
+    }
+  },
+  "verified_constants": {
+    "ln(2)": {
+      "primary_30": "DE88285F7D8234FF4CF79632CD5C16",
+      "shifted1_30": "E88285F7D8234FF4CF798C1A2999B4",
+      "verified_hex": "DE88285F7D8234FF4CF79",
+      "verified_hex_digits": 21,
+      "verified_bits": 84,
+      "first_hex_digit": "D",
+      "first_4_bits": "1101"
+    },
+    "ln(3)": {
+      "primary_30": "7DEE7C6BAD525E1C7B74ED7F9AFF08",
+      "shifted1_30": "DEE7C6BAD525E1C7B74F155DB00429",
+      "verified_hex": "7DEE7C6BAD525E1C7B74",
+      "verified_hex_digits": 20,
+      "verified_bits": 80,
+      "first_hex_digit": "7",
+      "first_4_bits": "0111"
+    },
+    "ln(5)": {
+      "primary_30": "CB1CE342860B2340DFF327B7C27A6F",
+      "shifted1_30": "B1CE342860B2340DFF32CD56D390EB",
+      "verified_hex": "CB1CE342860B2340DFF32",
+      "verified_hex_digits": 21,
+      "verified_bits": 84,
+      "first_hex_digit": "C",
+      "first_4_bits": "1100"
+    },
+    "ln(6)": {
+      "primary_30": "5C76A4CB2AD4931BC86C83B2685B1E",
+      "shifted1_30": "C76A4CB2AD4931BC86C8A177D99DDD",
+      "verified_hex": "5C76A4CB2AD4931BC86C8",
+      "verified_hex_digits": 21,
+      "verified_bits": 84,
+      "first_hex_digit": "5",
+      "first_4_bits": "0101"
+    },
+    "ln(7)": {
+      "primary_30": "88A93D54744EB25000010BEBDD22F2",
+      "shifted1_30": "8A93D54744EB250000112BE15EF5E4",
+      "verified_hex": "88A93D54744EB2500001",
+      "verified_hex_digits": 20,
+      "verified_bits": 80,
+      "first_hex_digit": "8",
+      "first_4_bits": "1000"
+    },
+    "ln(10)": {
+      "primary_30": "A9A50BA2038D58402CEABDEA8FD685",
+      "shifted1_30": "9A50BA2038D58402CEAC5970FD2A9F",
+      "verified_hex": "A9A50BA2038D58402CEA",
+      "verified_hex_digits": 20,
+      "verified_bits": 80,
+      "first_hex_digit": "A",
+      "first_4_bits": "1010"
+    }
+  },
+  "sha256_seal": "9b468255e3c82f933d77ee3012e5b9cadefadff71bc6aac03c3ecf2a4e6df0b2"
+}

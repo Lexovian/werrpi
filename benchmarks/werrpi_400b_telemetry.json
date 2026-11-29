@@ -1,0 +1,67 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "compute_capability": [
+    8,
+    9
+  ],
+  "cpu_logical_threads": 32,
+  "primary": {
+    "hex_pos": 100000000000,
+    "bit_pos": 400000000000,
+    "algo": "bellard",
+    "backend": "cuda",
+    "hex_digits": "9C381872D27596F81D0E48B95A671E",
+    "u128_hex": "9C381872D27596F81D0E48B95A671E47",
+    "fractional": 0.6102309494330797,
+    "precision_bits": 128,
+    "total_terms": 40000000020,
+    "chunks_total": 21,
+    "chunks_resumed": 0,
+    "elapsed_sec": 118.1326,
+    "terms_per_sec": 338602485.4,
+    "modular_audit": "verified",
+    "gpu_telemetry": {
+      "sample_count": 110,
+      "avg_power_w": 85.48,
+      "peak_power_w": 91.95,
+      "avg_temp_c": 86.1,
+      "peak_temp_c": 87.8,
+      "avg_sm_mhz": 2460.7,
+      "peak_sm_mhz": 2550.0,
+      "avg_gpu_util_pct": 99.7
+    },
+    "modexps_per_sec": 2370217397.8,
+    "terms_per_sec_per_watt": 3961189.6
+  },
+  "shifted_verify": {
+    "hex_pos": 100000000001,
+    "bit_pos": 400000000004,
+    "algo": "bellard",
+    "backend": "cuda",
+    "hex_digits": "C381872D27596F81D0E48B95A6C372",
+    "u128_hex": "C381872D27596F81D0E48B95A6C37287",
+    "fractional": 0.7636951909292742,
+    "precision_bits": 128,
+    "total_terms": 40000000020,
+    "chunks_total": 21,
+    "chunks_resumed": 0,
+    "elapsed_sec": 118.3573,
+    "terms_per_sec": 337959606.8,
+    "modular_audit": "verified",
+    "gpu_telemetry": {
+      "sample_count": 110,
+      "avg_power_w": 85.89,
+      "peak_power_w": 89.12,
+      "avg_temp_c": 86.2,
+      "peak_temp_c": 87.8,
+      "avg_sm_mhz": 2462.6,
+      "peak_sm_mhz": 2550.0,
+      "avg_gpu_util_pct": 99.6
+    },
+    "modexps_per_sec": 2365717247.6,
+    "terms_per_sec_per_watt": 3934795.7
+  },
+  "verified_overlap_digits": 26,
+  "verified_hex": "9C381872D27596F81D0E48B95A6",
+  "verified_bits": 108
+}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "WERR-Pi / WERR-Log6: Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit"
+message: "If you use this software, sealed checkpoints, or verification scripts in your research, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-11-29"
+license: Apache-2.0
+repository-code: "https://github.com/Lexovian/werrpi"
+url: "https://github.com/Lexovian/werrpi"
+keywords:
+  - BBP formula
+  - Bellard formula
+  - digit extraction
+  - CUDA
+  - PTX
+  - Montgomery arithmetic
+  - fixed-point 128-bit
+  - natural logarithms
+  - scientific computing
+authors:
+  - family-names: "Dağlı"
+    given-names: "Dağhan"
+    orcid: "https://orcid.org/0009-0003-2492-8313"
+    affiliation: "Toros Science High School (MEV / Toros University), Mersin, Türkiye"
+  - family-names: "Dağlı"
+    given-names: "Volkan"
+    orcid: "https://orcid.org/0009-0000-1587-8703"
+    affiliation: "Anadolu University & ITouch Systems, Çukurova University Technopark, Türkiye"
+  - family-names: "Dağlı"
+    given-names: "Zerrin"
+    orcid: "https://orcid.org/0000-0001-9490-6425"
+    affiliation: "Mersin University & Yusuf Kalkavan Anatolian High School, Mersin, Türkiye"

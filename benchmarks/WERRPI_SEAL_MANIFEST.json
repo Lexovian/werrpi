@@ -1,0 +1,46 @@
+{
+  "sealed_at_utc": "2026-11-28T16:47:48.644007+00:00",
+  "engine": "WERR-Pi v4.1 / WERR-Log6 (Zero-FP64 128-bit Fixed-Point CUDA)",
+  "files": {
+    "benchmarks/werr_log6_6Tbit_record.json": {
+      "bytes": 3962,
+      "sha256": "fb5bae471e50adeabc00dc23f42599496276dafc3df8c89c87659dc0dd6d103c"
+    },
+    "benchmarks/werr_log6_6Tbit_pos0.jsonl": {
+      "bytes": 31574,
+      "sha256": "0692ae2086f17ab0662c8f1b7087f18f051b338bf74ee226330c1213074de043"
+    },
+    "benchmarks/werr_log6_6Tbit_pos1.jsonl": {
+      "bytes": 31574,
+      "sha256": "1d1ffbd57cfa43849da100350f649e21dfef651f4bd49ca8f9dbe9348ce7a879"
+    },
+    "benchmarks/werrpi_400b_telemetry.json": {
+      "bytes": 1908,
+      "sha256": "9577cd4da6ee46fe92d3a740b987a230c197329cc6f7332e4425963effc1d4a0"
+    },
+    "benchmarks/werrpi_400b_pos0.jsonl": {
+      "bytes": 5158,
+      "sha256": "e278f7a7da031385c5a38dc6fafe4ad94cc0d97b1219e3ab253b98399337f304"
+    },
+    "benchmarks/werrpi_400b_pos1.jsonl": {
+      "bytes": 5152,
+      "sha256": "97613c5f2a05712da9c36d4e46068dca9692a6f8f71c8ad59cf54e794853ca44"
+    },
+    "docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md": {
+      "bytes": 5448,
+      "sha256": "89aa2db95ce6f0b6c43f09381e3ad64a097be193336696edbb3a8adbfddb3fd4"
+    },
+    "docs/WERRPI_RTX4060_BENCHMARK.md": {
+      "bytes": 6083,
+      "sha256": "2cdf290889b9913f77ba8e6a9d8b986f92d52e5f3593ffd665edeb0effd975c8"
+    },
+    "werrpi/cuda_driver.py": {
+      "bytes": 22694,
+      "sha256": "67efffaa682e2bcbcae848be1c04e331ac9ad1e1a43e551b104bc1711e1251ae"
+    },
+    "werrpi/log6_cuda.py": {
+      "bytes": 23032,
+      "sha256": "87ec03742c4935f2b052c2f1969f65b93026d6777af4e21cff4ea1a8389961c2"
+    }
+  }
+}

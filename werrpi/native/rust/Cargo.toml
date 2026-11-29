@@ -1,0 +1,20 @@
+[package]
+name = "werrpi_rs"
+version = "0.1.0"
+edition = "2021"
+description = "WERR-Pi Constant-Storage (O(1) RAM) Bellard & BBP Hex Digit Extraction Engine in Rust"
+license = "BSL-1.1"
+
+[lib]
+name = "werrpi_rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "werrpi-rs"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
