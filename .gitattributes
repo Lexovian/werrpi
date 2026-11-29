@@ -1,0 +1,13 @@
+# Preserve exact byte-for-byte line endings for all 10 SHA-256 sealed artifacts
+# so `python scripts/ci_verify_cpu.py` passes identically on Windows, Linux, and macOS.
+benchmarks/WERRPI_SEAL_MANIFEST.json -text
+benchmarks/werr_log6_6Tbit_record.json -text
+benchmarks/werr_log6_6Tbit_pos0.jsonl -text
+benchmarks/werr_log6_6Tbit_pos1.jsonl -text
+benchmarks/werrpi_400b_telemetry.json -text
+benchmarks/werrpi_400b_pos0.jsonl -text
+benchmarks/werrpi_400b_pos1.jsonl -text
+docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md -text
+docs/WERRPI_RTX4060_BENCHMARK.md -text
+werrpi/cuda_driver.py -text
+werrpi/log6_cuda.py -text

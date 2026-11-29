@@ -2,9 +2,10 @@ cff-version: 1.2.0
 title: "WERR-Pi / WERR-Log6: Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit"
 message: "If you use this software, sealed checkpoints, or verification scripts in your research, please cite it as below."
 type: software
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-11-29"
-license: Apache-2.0
+license: "BSL-1.1"
+license-url: "https://github.com/Lexovian/werrpi/blob/main/LICENSE"
 repository-code: "https://github.com/Lexovian/werrpi"
 url: "https://github.com/Lexovian/werrpi"
 keywords:
