@@ -63,9 +63,9 @@ python scripts/independent_audit_6tbit.py
 ## 3. Yazarlar, Kurumsal Koruma & Lisans
 
 ### Yazarlar
-* **Dağhan Dağlı** (Birinci Yazar) — ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) · Toros Fen Lisesi (MEV / Toros Üniversitesi), Mersin · [@Lexovian](https://github.com/Lexovian)
-* **Volkan Dağlı** (Sorumlu Yazar) — ORCID: [0009-0000-1587-8703](https://orcid.org/0009-0000-1587-8703) · Anadolu Üniversitesi & ITouch Systems, Çukurova Üniversitesi Teknokent · [@pCwOrM](https://github.com/pCwOrM)
-* **Zerrin Dağlı** — ORCID: [0000-0001-9490-6425](https://orcid.org/0000-0001-9490-6425) · Mersin Üniversitesi & Yusuf Kalkavan Anadolu Lisesi, Mersin
+* **Dağhan Dağlı¹** — ¹Toros Science High School, MEV (Toros University), Mersin, Türkiye · ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) · [@Lexovian](https://github.com/Lexovian)
+* **Volkan Dağlı²,³,\*** *(Sorumlu yazar)* — ²Anadolu University, Eskişehir, Türkiye · ³ITouch Systems, Çukurova University Technopark, Adana, Türkiye · ORCID: [0009-0000-1587-8703](https://orcid.org/0009-0000-1587-8703) · [@pCwOrM](https://github.com/pCwOrM)
+* **Zerrin Dağlı⁴,⁵** — ⁴Mersin University, Mersin, Türkiye · ⁵Yusuf Kalkavan Anatolian High School, Ministry of National Education, Mersin, Türkiye · ORCID: [0000-0001-9490-6425](https://orcid.org/0000-0001-9490-6425)
 
 **Teşekkür:** **ITouch Systems** ve **Bekirhan Dağlı**'ya (ITouch Systems ortağı) destekleri için teşekkür ederiz.
 

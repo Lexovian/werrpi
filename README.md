@@ -102,9 +102,9 @@ python -m werrpi --hex-pos 1000 --digits 20 --verify
 ## 5. Authors, Corporate Protection & Licensing
 
 ### Authors
-* **Dağhan Dağlı** (Lead Author) — ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) · Toros Science High School (MEV / Toros University), Mersin, Türkiye · [@Lexovian](https://github.com/Lexovian)
-* **Volkan Dağlı** (Corresponding Author) — ORCID: [0009-0000-1587-8703](https://orcid.org/0009-0000-1587-8703) · Anadolu University & ITouch Systems, Çukurova University Technopark, Türkiye · [@pCwOrM](https://github.com/pCwOrM)
-* **Zerrin Dağlı** — ORCID: [0000-0001-9490-6425](https://orcid.org/0000-0001-9490-6425) · Mersin University & Yusuf Kalkavan Anatolian High School, Mersin, Türkiye
+* **Dağhan Dağlı¹** — ¹Toros Science High School, MEV (Toros University), Mersin, Türkiye · ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) · [@Lexovian](https://github.com/Lexovian)
+* **Volkan Dağlı²,³,\*** *(Corresponding author)* — ²Anadolu University, Eskişehir, Türkiye · ³ITouch Systems, Çukurova University Technopark, Adana, Türkiye · ORCID: [0009-0000-1587-8703](https://orcid.org/0009-0000-1587-8703) · [@pCwOrM](https://github.com/pCwOrM)
+* **Zerrin Dağlı⁴,⁵** — ⁴Mersin University, Mersin, Türkiye · ⁵Yusuf Kalkavan Anatolian High School, Ministry of National Education, Mersin, Türkiye · ORCID: [0000-0001-9490-6425](https://orcid.org/0000-0001-9490-6425)
 
 **Acknowledgments:** Supported by **ITouch Systems** and **Bekirhan Dağlı** (Partner, ITouch Systems).
 
