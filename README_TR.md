@@ -76,4 +76,8 @@ Bu depo, **ITOUCH BİLİŞİM SİSTEMLERİ MÜHENDİSLİK DANIŞMANLIK SANAYİ V
 - **Dönüşüm Tarihi & Lisansı:** **`2030-01-01`** tarihinde otomatik olarak **Apache License 2.0**'a dönüşür.
 - Ayrıntılar için [`LICENSE`](LICENSE) ve [`NOTICE`](NOTICE) dosyalarına bakınız.
 
-Detaylı Türkçe mühendislik raporu: [`docs/WERRPI_MASTER_REPORT_TR.md`](docs/WERRPI_MASTER_REPORT_TR.md) · Mühürlü sertifika: [`docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md`](docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md).
+Detaylı Türkçe mühendislik raporu: [`docs/WERRPI_MASTER_REPORT_TR.md`](docs/WERRPI_MASTER_REPORT_TR.md) · Mühürlü sertifika: [`docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md`](docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md)
+
+**Akademik Preprint & Çalışma Kağıtları:**
+* **Kanonik Preprint (Zenodo / arXiv `cs.MS`, `cs.DC` — 7 sayfa, 4 vektörel figür):** [`paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf)
+* **SSRN Working Paper Sürümü (CompSciRN / EngRN / Hesaplama Ekonomisi — 5 sayfa):** [`paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf)

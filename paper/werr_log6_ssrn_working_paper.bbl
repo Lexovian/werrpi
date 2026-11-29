@@ -1,0 +1,51 @@
+\begin{thebibliography}{1}
+
+\bibitem{bailey2005experimental}
+David~H. Bailey and Jonathan~M. Borwein.
+\newblock Experimental mathematics: Examples, methods and implications.
+\newblock {\em Notices of the American Mathematical Society}, 52(5):502--514,
+  2005.
+
+\bibitem{bailey1997rapid}
+David~H. Bailey, Peter~B. Borwein, and Simon Plouffe.
+\newblock On the rapid computation of various polylogarithmic constants.
+\newblock {\em Mathematics of Computation}, 66(218):903--913, 1997.
+
+\bibitem{bellard1997formula}
+Fabrice Bellard.
+\newblock A new formula to compute the $n$'th binary digit of $\pi$.
+\newblock Technical Note, \url{https://bellard.org/pi/pi_bin.pdf}, 1997.
+
+\bibitem{dekker1971floating}
+Theodorus~J. Dekker.
+\newblock A floating-point technique for extending the available precision.
+\newblock {\em Numerische Mathematik}, 18(3):224--242, 1971.
+
+\bibitem{karrels2013cuda}
+Ed~Karrels.
+\newblock Computing digits of $\pi$ with {CUDA}.
+\newblock Santa Clara University Technical Report,
+  \url{https://www.karrels.org/pi/}, 2013.
+
+\bibitem{moller2011improved}
+Niels M{\"o}ller and Torbj{\"o}rn Granlund.
+\newblock Improved division by invariant integers.
+\newblock {\em IEEE Transactions on Computers}, 60(2):165--175, 2011.
+
+\bibitem{montgomery1985modular}
+Peter~L. Montgomery.
+\newblock Modular multiplication without trial division.
+\newblock {\em Mathematics of Computation}, 44(170):519--521, 1985.
+
+\bibitem{nvidia2022ada}
+{NVIDIA Corporation}.
+\newblock {NVIDIA} {Ada} {GPU} architecture whitepaper.
+\newblock Technical Report v1.03, NVIDIA Corporation, 2022.
+
+\bibitem{sze2010two}
+Tsz-Wo Sze.
+\newblock The two quadrillionth bit of $\pi$ is 0! distributed computation of
+  $\pi$ with {Apache Hadoop}.
+\newblock arXiv:1008.3171 [cs.DC], \url{https://arxiv.org/abs/1008.3171}, 2010.
+
+\end{thebibliography}

@@ -1,0 +1,288 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{HTML}{0F2A4A}
+\definecolor{accent}{HTML}{1D6FD8}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={WERR-Log6 and WERR-Pi: Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit on a Single Consumer Laptop},
+  pdfauthor={Daghan Dagli, Volkan Dagli, Zerrin Dagli}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=navy},
+  textfont={color=black}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{WERR-Log6 / WERR-Pi: Shared-Basis 128-Bit Fixed-Point GPU Digit Extraction}}
+\fancyhead[R]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\vspace{-1.0cm}\textbf{\Large\color{navy} Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit on a Single Consumer Laptop}}
+
+\author{
+  \textbf{Da\u{g}han Da\u{g}l\i}\textsuperscript{1,*} \quad
+  \textbf{Volkan Da\u{g}l\i}\textsuperscript{2,\textdagger} \quad
+  \textbf{Zerrin Da\u{g}l\i}\textsuperscript{3}\\[6pt]
+  \small\textsuperscript{1}Toros Science High School (MEV / Toros University), Mersin, T\"urkiye\\[-1pt]
+  \small\textsuperscript{2}Anadolu University \& ITouch Systems, \c{C}ukurova University Technopark, Adana, T\"urkiye\\[-1pt]
+  \small\textsuperscript{3}Mersin University \& Yusuf Kalkavan Anatolian High School, Mersin, T\"urkiye\\[4pt]
+  \footnotesize ORCID: \href{https://orcid.org/0009-0003-2492-8313}{0009-0003-2492-8313} (D.D.) \;\textbar\;
+  \href{https://orcid.org/0009-0000-1587-8703}{0009-0000-1587-8703} (V.D.) \;\textbar\;
+  \href{https://orcid.org/0000-0001-9490-6425}{0000-0001-9490-6425} (Z.D.)\\[-1pt]
+  \footnotesize \textsuperscript{*}Lead Author \quad \textsuperscript{\textdagger}Corresponding Author (\texttt{info@itouch.com.tr}) \quad
+  Repository: \url{https://github.com/Lexovian/werrpi}
+}
+
+\date{\small Preprint v1.0.1 \;\textbar\; November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Extracting isolated hexadecimal digits of mathematical constants at multi-trillion-bit depths via Bailey--Borwein--Plouffe (BBP) and Bellard formulas requires $O(1)$ memory, yet faces two severe bottlenecks on modern consumer GPUs: (i) the $1{:}64$ double-precision (\texttt{FP64}) throughput penalty on consumer architectures such as NVIDIA Ada Lovelace (\texttt{SM 8.9}), which makes IEEE-754 \texttt{double} lose accuracy past $10^{10}$ hex digits and makes double-double (106-bit) kernels stall on FP64 pipelines; and (ii) the multiplicative cost of running separate sweeps for distinct constants. We present \textbf{WERR-Pi / WERR-Log6}, a Zero-FP64, zero-hardware-division 128-bit fixed-point CUDA engine combining unified M\"oller--Granlund reciprocal precomputation (\texttt{invert\_norm64}), top-5-bit seeded Montgomery modular exponentiation (\texttt{pow2\_mod\_odd\_v4}), and a four-basis algebraic folding scheme ($A,B,C,D$) that extracts \emph{six} fundamental natural logarithms---$\ln 2$, $\ln 3$, $\ln 5$, $\ln 6$, $\ln 7$, and $\ln 10$---simultaneously in a single sweep requiring only $\frac{5}{6}b$ modular exponentiations at bit offset $b$. On a single consumer laptop (NVIDIA GeForce RTX~4060 Laptop GPU, $81.1\,\text{W}$ average, $32\,\text{KB}$ constant VRAM, $0\,\text{B}$ scratch disk), WERR-Log6 extracts and independently verifies 20--21 hexadecimal digits (80--84 consecutive bits) of all six logarithms at bit offset $b = 6{,}000{,}000{,}000{,}000$ (\texttt{hex\_pos} $= 1.5\times 10^{12}$, equivalent to $\approx 1.806\times 10^{12}$ decimal depth) across two independent 5-trillion-operation passes (primary + shifted$+1$) in $80.10\,\text{min}$ total ($2.104\times 10^{9}$ modexps/s primary, $0.1083\,\text{kWh}$ total GPU energy). Using the same engine with Bellard's formula, a companion run extracts 27 verified hexadecimal digits (108 bits) of $\pi$ at bit $4\times 10^{11}$ in $118.13\,\text{s}$ ($2.370\times 10^{9}$ modexps/s). We explicitly distinguish isolated BBP-type spigot extraction from sequential full-expansion computation, and release all cryptographically sealed 128-bit JSONL checkpoints (203+203 chunks), NVML telemetry, and a 5-layer zero-trust verification suite whose CPU-only subset audits all 10 SHA-256 sealed artifacts in under one second without a GPU.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} BBP digit extraction; Bellard formula; natural logarithms; CUDA PTX; 128-bit fixed-point arithmetic; Montgomery reduction; M\"oller--Granlund division; reproducible scientific computing.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The discovery of the Bailey--Borwein--Plouffe (BBP) formula~\cite{bailey1997rapid} and Fabrice Bellard's faster base-$2^{10}$ identity~\cite{bellard1997formula} established that isolated binary or hexadecimal digits of $\pi$ and binary-base polylogarithmic constants can be extracted directly at an arbitrary bit offset $b$ in $O(1)$ space and $O(b \log b)$ arithmetic operations, without computing or storing any preceding digits. Whereas sequential full-expansion records (e.g., Chudnovsky-based calculations) materialize every digit up to position $N$ at the cost of terabytes of RAM and scratch storage, isolated spigot algorithms serve a complementary scientific purpose: spot-checking deep positions, probing normality hypotheses~\cite{bailey2005experimental}, benchmarking integer arithmetic hardware, and enabling independent verification of multi-trillion-digit constants on modest hardware~\cite{sze2010two,karrels2013cuda}.
+
+Despite the theoretical elegance of BBP-type extraction, executing deep runs at $b \ge 10^{12}$ bits on widely available consumer GPUs exposes two practical obstacles:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Consumer FP64 Bottleneck and 53-Bit Accumulation Drift:} Standard IEEE-754 \texttt{double} (53-bit significand) accumulates rounding error over $O(b)$ terms and loses reliable leading digits past roughly $10^{10}$ hexadecimal positions. Extending precision via Dekker/double-double (106-bit) arithmetic~\cite{dekker1971floating} restores accuracy but relies heavily on FP64 instructions. On consumer NVIDIA Ada Lovelace GPUs (\texttt{SM 8.9}), FP64 throughput is throttled to $1{:}64$ relative to FP32/INT32~\cite{nvidia2022ada}, stalling double-double kernels well below hardware potential.
+  \item \textbf{Redundant Sweeps Across Related Constants:} Computing isolated digits of six closely related natural logarithms ($\ln 2, \ln 3, \ln 5, \ln 6, \ln 7, \ln 10$) via separate BBP series traditionally requires six independent multi-trillion-term sweeps.
+\end{enumerate}
+
+\paragraph{Contributions.}
+This work addresses both bottlenecks in an open, independently auditable software package (\texttt{Lexovian/werrpi}) with four concrete engineering and mathematical contributions:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Zero-FP64, Zero-Division 128-Bit Fixed-Point CUDA Pipeline (\texttt{v4.1}):} We replace all FP64 arithmetic and 64-bit hardware integer divisions (\texttt{/}, \texttt{\%}) inside the inner loop with unsigned 128-bit wrap-around accumulation (\texttt{u64 hi, lo}), a single M\"oller--Granlund normalized reciprocal~\cite{moller2011improved} (\texttt{invert\_norm64}) shared between Montgomery seeding and exact 128-bit quotient generation, and top-5-bit seeded Montgomery modular exponentiation~\cite{montgomery1985modular} (\texttt{pow2\_mod\_odd\_v4}). On an RTX~4060 Laptop GPU, this delivers a $1{,}995\times$ speedup over 32-thread Python and a $4.0\times$ speedup over 106-bit FP64 double-double CUDA while expanding precision from 106 to 128 bits.
+  \item \textbf{WERR-Log6 Shared-Basis Algebraic Folding:} We exploit four compact base-$2^k$ logarithmic basis sums ($A = \ln\frac{4}{3}$, $B = \ln\frac{9}{8}$, $C = \ln\frac{8}{7}$, $D = \ln\frac{16}{15}$) evaluated by three fused GPU kernels (\texttt{A\_odd}, \texttt{F\_D}, \texttt{B\&C}) to extract \emph{all six} logarithms $\ln 2, \ln 3, \ln 5, \ln 6, \ln 7, \ln 10$ simultaneously in only $\frac{5}{6}b \approx 0.833\,b$ modular exponentiations.
+  \item \textbf{Sealed 6-Trillionth-Bit and 400-Billionth-Bit Benchmarks on a Single Laptop:} We extract and independently verify 20--21 hexadecimal digits (80--84 bits) of all six logarithms at bit $6\times 10^{12}$ (\texttt{hex\_pos} $= 1.5\times 10^{12}$, decimal depth equivalent $\approx 1.806\times 10^{12}$) in $80.10\,\text{min}$ total ($0.1083\,\text{kWh}$, $32\,\text{KB}$ VRAM), alongside a companion 400-billionth-bit $\pi$ extraction yielding 27 verified hex digits (108 bits) in $118.13\,\text{s}$.
+  \item \textbf{Five-Layer Zero-Trust Verification Protocol:} We publish every resumable 128-bit JSONL checkpoint chunk ($203+203$ chunks at 6T-bit; $21+21$ chunks at 400B-bit), 2{,}306 NVML power/thermal samples, and a 5-layer audit harness whose 4-layer CPU-only subset runs in $<1\,\text{s}$ in GitHub Actions CI without a GPU.
+\end{itemize}
+
+\paragraph{Explicit Scientific Scope.}
+We emphasize that WERR-Log6 and WERR-Pi perform \emph{isolated} digit extraction at a target bit offset, not sequential computation of all preceding digits. The decimal depth equivalent $b \log_{10}(2) \approx 1.806\times 10^{12}$ denotes the positional depth of the extracted 80--84-bit window, not the total number of digits produced.
+
+% ============================================================================
+\section{Mathematical Formulation: WERR-Log6 Shared-Basis Folding}
+\label{sec:math}
+
+Recall the classical Mercator series $\ln(1 - x) = -\sum_{k=1}^{\infty} x^k / k$ and $\ln(1 + x) = \sum_{k=1}^{\infty} (-1)^{k-1} x^k / k$ for $|x| < 1$. Selecting power-of-two rational arguments $x \in \{1/4, 1/8, 1/16\}$ yields four base-2 BBP-type basis constants whose denominators are purely linear in the summation index:
+\begin{align}
+  A &= \ln\!\left(\frac{4}{3}\right) = \sum_{k=1}^{\infty} \frac{1}{k\,4^k} = \underbrace{\sum_{j=0}^{\infty} \frac{1}{(2j+1)\,4^{2j+1}}}_{A_{\mathrm{odd}}} + \underbrace{\frac{1}{2}\sum_{m=1}^{\infty} \frac{1}{m\,16^m}}_{F_D}, \label{eq:basisA}\\
+  D &= \ln\!\left(\frac{16}{15}\right) = \sum_{m=1}^{\infty} \frac{1}{m\,16^m} = 2 F_D, \label{eq:basisD}\\
+  B &= \ln\!\left(\frac{9}{8}\right) = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{k\,8^k} = S_{8,\mathrm{odd}} - S_{8,\mathrm{even}}, \label{eq:basisB}\\
+  C &= \ln\!\left(\frac{8}{7}\right) = \sum_{k=1}^{\infty} \frac{1}{k\,8^k} = S_{8,\mathrm{odd}} + S_{8,\mathrm{even}}, \label{eq:basisC}
+\end{align}
+where $S_{8,\mathrm{odd}} = \sum_{k \text{ odd}} (k\,8^k)^{-1}$ and $S_{8,\mathrm{even}} = \sum_{k \text{ even}} (k\,8^k)^{-1}$.
+
+\begin{proposition}[Exact Rational Basis Recovery of Six Logarithms]
+\label{prop:identities}
+The six fundamental natural logarithms $\ln 2, \ln 3, \ln 5, \ln 6, \ln 7, \ln 10$ are exact $\mathbb{Z}$-linear combinations of the four basis sums $(A, B, C, D)$:
+\begin{align}
+  \ln 2 &= 2A + B, &
+  \ln 3 &= 3A + 2B, &
+  \ln 5 &= 5A + 2B - D, \nonumber\\
+  \ln 6 &= 5A + 3B, &
+  \ln 7 &= 6A + 3B - C, &
+  \ln 10 &= 7A + 3B - D. \label{eq:sixlogs}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Exponentiating the right-hand sides gives exact identities in $\mathbb{Q}_{>0}$:
+$(4/3)^2(9/8)=2$, $(4/3)^3(9/8)^2=3$, $(4/3)^5(9/8)^2(16/15)^{-1}=5$, $(4/3)^5(9/8)^3=6$, $(4/3)^6(9/8)^3(8/7)^{-1}=7$, and $(4/3)^7(9/8)^3(16/15)^{-1}=10$. Every identity is also machine-checked in exact arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}) inside \texttt{scripts/ci\_verify\_cpu.py}.
+\end{proof}
+
+\paragraph{Operation Count Folding ($\frac{5}{6}b$ ModExps for Six Constants).}
+To extract the fractional part $\{2^b X\} = 2^b X \bmod 1$ at bit offset $b = 4 \cdot \texttt{hex\_pos}$ (for $X \in \{A, B, C, D\}$), each term is evaluated as $\{(2^{b - r k} / k)\}$ where $r \in \{3, 4\}$ is the binary radix shift per index step. Splitting $A$ into odd and even indices in~\eqref{eq:basisA} and splitting $S_8$ by parity in~\eqref{eq:basisB}--\eqref{eq:basisC} produces three fused kernels:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Kernel 1 (\texttt{A\_odd}):} $j \in [0, \lfloor (b+132)/4 \rfloor + 2)$ evaluates $2^{b - 2(2j+1)} / (2j+1) \bmod 1$ with strictly odd denominators ($0.25\,b$ modexps).
+  \item \textbf{Kernel 2 (\texttt{F\_D}):} $m \in [1, \lfloor (b+132)/4 \rfloor + 2)$ evaluates $2^{(b-1) - 4m} / m \bmod 1$ ($0.25\,b$ modexps). Its output directly supplies $F_D = D/2$ for $A = A_{\mathrm{odd}} + F_D$, while a single free left-shift gives $D = (F_D \ll 1) \bmod 1$.
+  \item \textbf{Kernel 3 (\texttt{B\&C}):} $k \in [1, \lfloor (b+132)/3 \rfloor + 2)$ computes $2^{b - 3k} / k \bmod 1$ once per $k$ ($0.333\,b$ modexps) and routes the 128-bit contribution to $S_{8,\mathrm{odd}}$ or $S_{8,\mathrm{even}}$ according to $k \bmod 2$, yielding both $B$ and $C$ without recomputing any modular exponentiation.
+\end{enumerate}
+Summing all three stages gives $(0.25 + 0.25 + 0.3333)\,b = \frac{5}{6}b$ modular exponentiations---at $b = 6\times 10^{12}$, exactly $5{,}000{,}000{,}000{,}114$ operations---for \emph{all six} constants simultaneously (Figure~\ref{fig:arch}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{End-to-end \textbf{WERR-Log6} architecture: three fused Zero-FP64 128-bit fixed-point CUDA PTX kernels (\texttt{A\_odd}, \texttt{F\_D}, \texttt{B\&C}) compute four shared basis sums ($A, D, B, C$) in $\frac{5}{6}b = 5.0\times 10^{12}$ modular exponentiations, recovering six fundamental natural logarithms simultaneously via exact modulo-1 \texttt{u128} linear combinations.}
+  \label{fig:arch}
+\end{figure}
+
+\paragraph{Companion $\pi$ Extraction (Bellard Formula).}
+For $\pi$, WERR-Pi implements Bellard's 7-term formula~\cite{bellard1997formula}:
+\begin{equation}
+  \pi = \frac{1}{2^6} \sum_{k=0}^{\infty} \frac{(-1)^k}{2^{10k}} \left(
+    -\frac{2^5}{4k+1} - \frac{1}{4k+3} + \frac{2^8}{10k+1} - \frac{2^6}{10k+3}
+    - \frac{2^2}{10k+5} - \frac{2^2}{10k+7} + \frac{1}{10k+9}
+  \right),
+\end{equation}
+advancing 10 bits per term ($0.1\,b$ terms, $0.7\,b$ strictly odd modular exponentiations) using the identical Zero-FP64 128-bit GPU core.
+
+% ============================================================================
+\section{Zero-FP64 128-Bit Fixed-Point GPU Architecture (\texorpdfstring{\texttt{v4.1}}{v4.1})}
+\label{sec:arch}
+
+On NVIDIA Ada Lovelace consumer GPUs (RTX~4060 Laptop GPU, \texttt{SM 8.9}, 3{,}072 CUDA cores), FP64 units execute at $1/64$ the rate of INT32/FP32 pipelines~\cite{nvidia2022ada}. Furthermore, 64-bit hardware integer division (\texttt{/}, \texttt{\%}) is emulated in software via long multi-instruction sequences. WERR-Pi / WERR-Log6 \texttt{v4.1} eliminates \emph{both} FP64 and 64-bit integer division from every inner loop through four tightly coupled mechanisms implemented in NVRTC-compiled CUDA PTX (\texttt{werrpi/log6\_cuda.py}, \texttt{werrpi/cuda\_driver.py}):
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Unsigned 128-Bit Fixed-Point Modulo-1 Accumulator (\texttt{fp128}):} Each fractional contribution $x \in [0, 1)$ is represented as $\lfloor x \cdot 2^{128} \rfloor \in [0, 2^{128}-1]$ using a pair \texttt{(u64 hi, u64 lo)}. Modulo-1 addition reduces to branchless unsigned wrap-around (\texttt{lo = a.lo + b.lo; carry = (lo < a.lo); hi = a.hi + b.hi + carry}), automatically discarding the integer part while preserving 128 fractional bits. Factoring powers of two from even denominators $k = 2^{t_z} k_{\mathrm{odd}}$ via \texttt{\_\_ffsll} reduces every term to an odd modulus $m = k_{\mathrm{odd}}$ with adjusted exponent $e = \text{exp}_2 - t_z$.
+  \item \textbf{Unified M\"oller--Granlund 64-Bit Reciprocal (\texttt{invert\_norm64}):} For any odd denominator $m > 1$, we normalize $M = m \ll s$ where $s = \text{\_\_clzll}(m)$ so that $M \in [2^{63}, 2^{64}-1]$, and compute the M\"oller--Granlund reciprocal $v = \lfloor (2^{128}-1)/M \rfloor - 2^{64}$~\cite{moller2011improved}. Instead of an FP64 seed, \texttt{invert\_norm64} seeds with a single FP32 reciprocal \texttt{\_\_frcp\_rn(\_\_ull2float\_rn(M))}, executes two 64-bit integer Newton--Raphson refinements via \texttt{\_\_umul64hi}, and applies exact correction loops. Crucially, the \emph{same} precomputed triple $(s, M, v)$ serves both the Montgomery initialization and the final 128-bit quotient $\lfloor r \cdot 2^{128} / m \rfloor$ via two branch-light calls to \texttt{udiv\_qr\_zero\_lo} (\texttt{div128\_with\_v}), achieving zero 64-bit division instructions.
+  \item \textbf{Warp-Uniform Top-5-Bit Seeded Montgomery (\texttt{pow2\_mod\_odd\_v4}):} Standard binary modular exponentiation of $2^e \bmod m$ starts from $1$ and iterates over every bit of $e$. In \texttt{pow2\_mod\_odd\_v4}, we compute the Montgomery inverse $-m^{-1} \bmod 2^{64}$ (\texttt{mont\_inv64}) using a 32-bit seed $(3m_{32}) \oplus 2$, three 32-bit Newton steps, and a single 64-bit lift. Whenever the top 5 bits of $e$ fit within the remaining headroom $62 - s \ge 31$, we directly seed $2^{k_5 + s}$ into \texttt{udiv\_qr\_zero\_lo} using the already-computed $(M, v)$ to obtain $(2^{k_5} \cdot 2^{64}) \bmod m$ in Montgomery form, eliminating five initial Montgomery squarings/doublings per term for free. Subsequent bits perform \texttt{mont\_mul\_fast} plus a conditional modular doubling (\texttt{acc <<= 1; if (acc >= m) acc -= m}).
+  \item \textbf{Constant $O(1)$ VRAM and Resumable 128-Bit JSONL Checkpointing:} Threads stride across chunk intervals $[k_{\mathrm{start}}, k_{\mathrm{end}})$, accumulate locally in registers, reduce in shared memory, and emit two \texttt{u64} partial words per block ($32\,\text{KB}$ constant VRAM). After each $2.5\times 10^{10}$-term chunk, the exact 32-hex-digit 128-bit partial sum is flushed to an append-only JSONL checkpoint file, enabling crash-safe resumption and independent post-hoc re-summation.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_evolution_speedup.pdf}
+  \caption{\textbf{(a)} Peak Bellard throughput progression on identical laptop hardware (Intel Core i9-13900HX + RTX~4060 Laptop GPU) from \texttt{v0} 32-thread Python to \texttt{v4.1} Zero-FP64 128-bit CUDA ($1{,}995\times$ speedup). \textbf{(b)} Precision--latency frontier at \texttt{hex\_pos} $= 10^9$ (4B-bit): \texttt{v4.1} simultaneously achieves the highest accumulator precision (128~bits) and lowest latency ($1.002\,\text{s}$), avoiding both the 53-bit FP64 drift region and the $1{:}64$ FP64 double-double stall.}
+  \label{fig:evolution}
+\end{figure}
+
+Figure~\ref{fig:evolution} quantifies the architectural progression measured on the same laptop hardware (\nolinkurl{docs/WERRPI_RTX4060_BENCHMARK.md}): moving from 32-thread Python (\texttt{v0}, $0.2\,\text{M}$ terms/s) through 32-thread C11/Rust (\texttt{v1}, $3.1\,\text{M}$ terms/s), 106-bit FP64 double-double CUDA (\texttt{v2}, $99.8\,\text{M}$ terms/s, $4.01\,\text{s}$ at $10^9$), and 53-bit FP64 CUDA (\texttt{v1}, $197.6\,\text{M}$ terms/s, numerically unreliable past $10^{10}$) to Zero-FP64 128-bit \texttt{v3} ($353.4\,\text{M}$ terms/s) and Warp-Uniform \texttt{v4.1} ($399.1\,\text{M}$ terms/s, $1.002\,\text{s}$ at $10^9$). Eliminating FP64 thus yields a $4.0\times$ speedup over 106-bit double-double CUDA while adding 22 bits of fractional headroom.
+
+% ============================================================================
+\section{Experimental Results: 6T-Bit Logarithms and 400B-Bit \texorpdfstring{$\pi$}{pi}}
+\label{sec:results}
+
+\subsection{Experimental Hardware and Configuration}
+All sealed runs were executed on a single unmodified consumer laptop equipped with an \textbf{NVIDIA GeForce RTX~4060 Laptop GPU} (\texttt{SM 8.9}, 3{,}072 CUDA cores, $8\,\text{GB}$ GDDR6; kernel footprint $32\,\text{KB}$ VRAM) and an \textbf{Intel Core i9-13900HX} (24 cores / 32 threads), compiling CUDA PTX on the fly via \texttt{nvidia-cuda-nvrtc-cu12}. GPU telemetry (power draw, temperature, SM clock, and utilization) was logged continuously via NVML / \texttt{nvidia-smi} across the entire run ($2{,}306$ samples for WERR-Log6; $220$ samples for 400B-bit $\pi$).
+
+\subsection{WERR-Log6 at the 6-Trillionth Bit (\texorpdfstring{\texttt{hex\_pos} $= 1.5\times 10^{12}$}{hex\_pos = 1.5e12})}
+We ran two completely independent passes: a primary sweep at \texttt{hex\_pos} $= 1{,}500{,}000{,}000{,}000$ ($b = 6\times 10^{12}$, decimal depth equivalent $1{,}806{,}179{,}973{,}983.9$) and a shifted$+1$ verification sweep at \texttt{hex\_pos} $= 1{,}500{,}000{,}000{,}001$ ($b = 6\times 10^{12} + 4$). Each pass partitions \texttt{A\_odd} ($1.5\times 10^{12}$ terms), \texttt{F\_D} ($1.5\times 10^{12}$ terms), and \texttt{B\&C} ($2.0\times 10^{12}$ terms) into 203 contiguous JSONL checkpoints ($2.5\times 10^{10}$ terms/chunk). Table~\ref{tab:log6} reports all six independently verified hexadecimal windows, and Table~\ref{tab:telemetry} summarizes the sustained runtime, power, and energy telemetry.
+
+\begin{table}[t]
+\centering
+\caption{Independently verified isolated hexadecimal digits of six fundamental natural logarithms at bit offset $b = 6{,}000{,}000{,}000{,}000$ (\texttt{hex\_pos} $= 1.5\times 10^{12}$, decimal depth equivalent $\approx 1.806\times 10^{12}$) extracted simultaneously by WERR-Log6, plus companion $\pi$ Bellard extraction at bit $4\times 10^{11}$. All digits are confirmed by independent shifted$+1$ sweeps.}
+\label{tab:log6}
+\small
+\begin{tabular}{@{}l c l c c@{}}
+\toprule
+\textbf{Constant} & \textbf{Basis Formula} & \textbf{Verified Hex Window (0-based)} & \textbf{1st 4 Bits} & \textbf{Precision} \\
+\midrule
+$\ln(2)$  & $2A + B$       & \texttt{DE88285F7D8234FF4CF79} & \texttt{1101} & 21 hex (84 bits) \\
+$\ln(3)$  & $3A + 2B$      & \texttt{7DEE7C6BAD525E1C7B74}  & \texttt{0111} & 20 hex (80 bits) \\
+$\ln(5)$  & $5A + 2B - D$  & \texttt{CB1CE342860B2340DFF32} & \texttt{1100} & 21 hex (84 bits) \\
+$\ln(6)$  & $5A + 3B$      & \texttt{5C76A4CB2AD4931BC86C8} & \texttt{0101} & 21 hex (84 bits) \\
+$\ln(7)$  & $6A + 3B - C$  & \texttt{88A93D54744EB2500001}  & \texttt{1000} & 20 hex (80 bits) \\
+$\ln(10)$ & $7A + 3B - D$  & \texttt{A9A50BA2038D58402CEA}  & \texttt{1010} & 20 hex (80 bits) \\
+\midrule
+$\pi$ (400B-bit) & Bellard 7-term & \texttt{9C381872D27596F81D0E48B95A6} & \texttt{1001} & 27 hex (108 bits) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Measured sustained GPU telemetry (NVML / \texttt{nvidia-smi}) across all sealed runs on a single RTX~4060 Laptop GPU ($32\,\text{KB}$ constant VRAM, $0\,\text{B}$ scratch disk).}
+\label{tab:telemetry}
+\small
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\textbf{Metric} & \textbf{Log6 Pass 1} & \textbf{Log6 Pass 2 (+1)} & \textbf{Log6 Combined} & \textbf{$\pi$ 400B Pass 1} \\
+\midrule
+Target Bit Offset ($b$) & $6.0\times 10^{12}$ & $6.0\times 10^{12}+4$ & 6T-bit Verified & $4.0\times 10^{11}$ \\
+ModExp + Div128 Ops & $5.000\times 10^{12}$ & $5.000\times 10^{12}$ & $1.000\times 10^{13}$ & $2.800\times 10^{11}$ \\
+Wall Time & $2{,}376.03\,\text{s}$ ($39.6\,\text{m}$) & $2{,}430.23\,\text{s}$ ($40.5\,\text{m}$) & $4{,}806.26\,\text{s}$ ($80.1\,\text{m}$) & $118.13\,\text{s}$ ($1.97\,\text{m}$) \\
+Sustained Throughput & $2.104\,\text{B ops/s}$ & $2.057\,\text{B ops/s}$ & $2.081\,\text{B ops/s}$ & $2.370\,\text{B ops/s}$ \\
+Avg / Peak Power & $82.43 / 90.56\,\text{W}$ & $79.83 / 87.54\,\text{W}$ & $81.11\,\text{W}$ avg & $85.48 / 91.95\,\text{W}$ \\
+Avg / Peak Temp & $86.1 / 88.2\,^{\circ}\text{C}$ & $86.2 / 88.3\,^{\circ}\text{C}$ & $86.2\,^{\circ}\text{C}$ avg & $86.1 / 87.8\,^{\circ}\text{C}$ \\
+Avg SM Clock / Util & $2{,}477.9\,\text{MHz}$ / $99.9\%$ & $2{,}455.0\,\text{MHz}$ / $100.0\%$ & $99.95\%$ util & $2{,}460.7\,\text{MHz}$ / $99.7\%$ \\
+Energy Efficiency & $25.53\,\text{M ops/s/W}$ & $25.77\,\text{M ops/s/W}$ & $25.65\,\text{M ops/s/W}$ & $27.73\,\text{M ops/s/W}$ \\
+Total GPU Energy & $0.0544\,\text{kWh}$ & $0.0539\,\text{kWh}$ & \textbf{0.1083 kWh} & \textbf{0.0028 kWh} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Companion 400-Billionth-Bit \texorpdfstring{$\pi$}{pi} Benchmark and Chunk Stability}
+Figure~\ref{fig:telemetry}(a) plots the exact per-chunk throughput from all 20 full $2\times 10^9$-term chunks of \nolinkurl{werrpi_400b_pos0.jsonl} and \nolinkurl{werrpi_400b_pos1.jsonl}. Throughput increases monotonically by $\approx 15\%$ toward $k \to 40\times 10^9$ because the modular exponent $4\cdot 10^{11} - 10k$ shrinks linearly, reducing the number of Montgomery squarings per term. Both passes sustain $99.6$--$100.0\%$ GPU utilization with zero thermal throttling across the full 80-minute Log6 sweep (Figure~\ref{fig:telemetry}(b)), delivering $25.65\,\text{M}$ 64-bit modular exponentiations + 128-bit divisions per Joule.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_telemetry_energy.pdf}
+  \caption{\textbf{(a)} Measured per-chunk throughput across all 40~billion Bellard terms at 400B-bit $\pi$ (\texttt{pos0} vs.\ \texttt{pos1}); shrinking exponents near the summation tail accelerate late chunks by $\approx 15\%$. \textbf{(b)} Sustained throughput and energy efficiency from 2{,}306 NVML samples across both 6T-bit WERR-Log6 passes and the companion 400B-bit $\pi$ run.}
+  \label{fig:telemetry}
+\end{figure}
+
+% ============================================================================
+\section{Five-Layer Zero-Trust Verification Protocol}
+\label{sec:verify}
+
+Isolated multi-trillion-bit results carry scientific value only if third parties can independently audit both the arithmetic kernel and the published checkpoints without trusting the original run. We implement a five-layer verification protocol (\texttt{scripts/independent\_audit\_6tbit.py} and CPU-only \texttt{scripts/ci\_verify\_cpu.py}), summarized in Figure~\ref{fig:verify}:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Layer 1 --- Checkpoint Partition Completeness \& Re-Summation (CPU, $<0.1\,\text{s}$):} Reads all $203+203$ raw JSONL chunks in \nolinkurl{werr_log6_6Tbit_pos0.jsonl} and \nolinkurl{pos1.jsonl}, asserts contiguous, gap-free, overlap-free coverage of \texttt{a\_odd}, \texttt{f\_d}, and \texttt{bc}, re-accumulates $(A, B, C, D) \bmod 2^{128}$ from scratch, and confirms an exact 30-hex-digit match against \nolinkurl{werr_log6_6Tbit_record.json}.
+  \item \textbf{Layer 2 --- Zero-Trust GPU vs.\ Pure-Python \texttt{pow()} Spot-Check at 6T-Bit Scale (GPU, $\sim 12\,\text{s}$):} Without invoking Montgomery reduction or M\"oller--Granlund division, evaluates $5{,}000$-term slices using Python's exact arbitrary-precision \texttt{pow(2, e, odd\_k)} and integer floor division at nine indices spanning the start ($0/1$), midpoint ($750\text{B}/1\text{T}$), and exact tail ($1.5\text{T}/2.0\text{T}$) of all three kernels (\texttt{A\_odd}, \texttt{F\_D}, \texttt{B\&C}). All $9/9$ slices agree to \textbf{128/128 bits}.
+  \item \textbf{Layer 3 --- Arbitrary-Precision \texttt{Decimal} Ground Truth (GPU, $<1\,\text{s}$):} Compares all six logarithms extracted by \texttt{WerrLog6CudaEngine} at \texttt{hex\_pos} $= 100$ and $1{,}000$ against Python \texttt{Decimal(prec=1400)}, matching to $\ge 24$ hex digits ($\ge 96$ bits) across all six constants.
+  \item \textbf{Layer 4 --- Shifted$+1$ Overlap \& Modulo-1 Linear-Combination Consistency (CPU, $<0.1\,\text{s}$):} Verifies that \texttt{pos0} and the completely independent \texttt{pos1} sweep agree over 20--21 shifted hex digits (80--84 bits) on all six logarithms (and 27 hex / 108 bits on 400B-bit $\pi$). Simultaneously checks modulo-1 linear-combination consistency $\ln(2) + \ln(3) \equiv \ln(6)$ and $\ln(2) + \ln(5) \equiv \ln(10)$ on the 120-bit outputs ($0\,\text{ULP}$ residual). Note that while modulo-1 linear consistency confirms error-free basis recombination across the shared $(A,B,D)$ terms, independent correctness of the underlying GPU arithmetic is established by Layer~2 and the independent shifted$+1$ sweep.
+  \item \textbf{Layer 5 --- Cryptographic SHA-256 Manifest Verification (CPU, $<0.1\,\text{s}$):} Verifies byte-for-byte SHA-256 hashes of all 10 sealed repository artifacts (checkpoints, telemetry JSONs, certificates, and CUDA kernel sources) against \texttt{benchmarks/WERRPI\_SEAL\_MANIFEST.json}. We note for clarity that the embedded \texttt{sha256\_seal} field inside \texttt{werr\_log6\_6Tbit\_record.json} records the canonical payload digest computed \emph{prior} to inserting the \texttt{sha256\_seal} key itself, whereas \texttt{WERRPI\_SEAL\_MANIFEST.json} seals the final on-disk byte stream of all 10 files (protected cross-platform by \texttt{.gitattributes -text}).
+\end{enumerate}
+
+\begin{remark}[Empirical Alignment with 128-Bit Truncation Scaling]
+Each term's downward truncation $\lfloor x \cdot 2^{128} \rfloor$ introduces a bounded error in $[0, 2^{-128})$. Over $N \approx 5\times 10^{12}$ terms multiplied by small integer basis weights ($\le 7$), worst-case cumulative drift scales as $O(N \cdot 2^{-128}) \approx 2^{-(128 - \log_2(c N))}$, predicting roughly $42$--$46$ affected lower bits and leaving $\approx 82$--$86$ clean leading bits. As shown in Figure~\ref{fig:verify}(a), the independent shifted$+1$ passes confirm 80--84 exact bits across all six logarithms at 6T-bit (and 108 exact bits over $4\times 10^{10}$ terms at 400B-bit $\pi$), matching this scaling closely.
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_precision_verification.pdf}
+  \caption{\textbf{(a)} Breakdown of the 128-bit fixed-point accumulator across all six 6T-bit logarithms (80--84 verified bits) and 400B-bit $\pi$ (108 verified bits), well beyond the 53-bit FP64 ceiling. \textbf{(b)} Summary of the 5-layer zero-trust verification protocol; Layers 1, 4, and 5 (plus exact $\mathbb{Q}$-rational identity verification) execute automatically in $<1\,\text{s}$ on CPU-only GitHub Actions runners.}
+  \label{fig:verify}
+\end{figure}
+
+% ============================================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+First, as noted in Section~\ref{sec:intro}, BBP/Bellard engines extract isolated digit windows and do not replace sequential FFT/Chudnovsky algorithms when all intervening digits are needed. Second, with 128-bit fixed-point accumulation, reliable leading precision decreases by $\approx 1$ bit per doubling of summation length $N$; while 128 bits comfortably supports multi-trillion-bit depths (preserving 80+ verified bits at $6\times 10^{12}$), quadrillion-bit depths ($b \ge 10^{15}$) will benefit from wider fixed-point accumulators and formal machine-checked arithmetic error bounds. Third, all hardware benchmarks reported here target a single Ada Lovelace laptop GPU (\texttt{SM 8.9}); cross-architecture GPU profiling, generalized multi-constant basis folding over larger prime bases, and hardware silent-data-corruption (SDC) stress testing remain promising directions for future journal-length investigation.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We demonstrated that replacing FP64 and 64-bit hardware integer division with unified M\"oller--Granlund + top-5-bit Montgomery 128-bit fixed-point CUDA kernels, combined with four-basis algebraic folding, enables a single $81\,\text{W}$ consumer laptop to extract and independently verify 20--21 hexadecimal digits (80--84 bits) of six fundamental natural logarithms simultaneously at the 6-trillionth bit ($\approx 1.806\times 10^{12}$ decimal depth) in $80.10\,\text{min}$ using $32\,\text{KB}$ VRAM and $0.1083\,\text{kWh}$ of GPU energy. All kernel sources, 10 SHA-256 sealed benchmark artifacts, and CPU-runnable verification scripts are publicly available at \url{https://github.com/Lexovian/werrpi}.
+
+\section*{Acknowledgments and Availability}
+The authors thank \textbf{ITouch Systems} (ITouch Bili\c{s}im Sistemleri Ltd.\ \c{S}ti., \c{C}ukurova University Technopark, Adana, T\"urkiye) and \textbf{Bekirhan Da\u{g}l\i} (Partner, ITouch Systems) for institutional and engineering support. Source code is released under Business Source License~1.1 (\texttt{BSL-1.1}, 100\% free for academic, educational, and non-commercial scientific verification; converts to Apache-2.0 on 2030-01-01). Sealed benchmark checkpoints and this preprint are openly auditable for scientific reproducibility at \url{https://github.com/Lexovian/werrpi}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

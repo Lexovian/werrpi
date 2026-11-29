@@ -1,0 +1,225 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{HTML}{0F2A4A}
+\definecolor{accent}{HTML}{1D6FD8}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Energy-Efficient High-Precision Computation on Consumer Hardware: Compute Economics, O(1)-Memory Architecture, and Zero-Trust Verifiability in WERR-Log6 and WERR-Pi},
+  pdfauthor={Daghan Dagli, Volkan Dagli, Zerrin Dagli}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=navy},
+  textfont={color=black}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{SSRN Working Paper Edition --- WERR-Log6 / WERR-Pi Compute Economics \& Verifiability}}
+\fancyhead[R]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.0cm}\textbf{\Large\color{navy} Energy-Efficient High-Precision Computation on Consumer Hardware: Compute Economics, $O(1)$-Memory Architecture, and Zero-Trust Verifiability in WERR-Log6 / WERR-Pi}}
+
+\author{
+  \textbf{Da\u{g}han Da\u{g}l\i}\textsuperscript{1,*} \quad
+  \textbf{Volkan Da\u{g}l\i}\textsuperscript{2,\textdagger} \quad
+  \textbf{Zerrin Da\u{g}l\i}\textsuperscript{3}\\[5pt]
+  \small\textsuperscript{1}Toros Science High School (MEV / Toros University), Mersin, T\"urkiye\\[-1pt]
+  \small\textsuperscript{2}Anadolu University \& ITouch Systems, \c{C}ukurova University Technopark, Adana, T\"urkiye\\[-1pt]
+  \small\textsuperscript{3}Mersin University \& Yusuf Kalkavan Anatolian High School, Mersin, T\"urkiye\\[4pt]
+  \footnotesize ORCID: \href{https://orcid.org/0009-0003-2492-8313}{0009-0003-2492-8313} (D.D.) \;\textbar\;
+  \href{https://orcid.org/0009-0000-1587-8703}{0009-0000-1587-8703} (V.D.) \;\textbar\;
+  \href{https://orcid.org/0000-0001-9490-6425}{0000-0001-9490-6425} (Z.D.)\\[-1pt]
+  \footnotesize \textsuperscript{*}Lead Author \quad \textsuperscript{\textdagger}Corresponding Author (\texttt{info@itouch.com.tr}) \quad
+  Code \& Sealed Data: \url{https://github.com/Lexovian/werrpi}\\[4pt]
+  \footnotesize\color{muted}\emph{SSRN Working Paper Edition (CompSciRN / EngRN / Compute Economics)}\\[-1pt]
+  \footnotesize\color{muted}\emph{Companion to the canonical Zenodo / arXiv technical preprint.}
+}
+
+\date{\small Working Paper v1.0.1 \;\textbar\; November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Large-scale mathematical verification and high-precision scientific computation are increasingly concentrated in institutional data centers due to escalating memory, storage, and energy costs. Using isolated multi-trillion-bit extraction of fundamental constants as an auditable stress test, this working paper evaluates the \textbf{compute economics, energy efficiency, hardware democratization, and zero-trust verification asymmetry} of \textbf{WERR-Log6 / WERR-Pi} on a single unmodified consumer laptop (NVIDIA GeForce RTX~4060 Laptop GPU, $81.1\,\text{W}$ average). By replacing throttled consumer double-precision floating-point arithmetic ($1{:}64$ FP64 ratio on Ada Lovelace) and 64-bit hardware integer division with Zero-FP64 128-bit fixed-point CUDA kernels (unified M\"oller--Granlund reciprocals + top-5-bit seeded Montgomery reduction) and folding six natural logarithms ($\ln 2, \ln 3, \ln 5, \ln 6, \ln 7, \ln 10$) into a single four-basis sweep ($\frac{5}{6}b$ modular exponentiations), our engine extracts and independently verifies 20--21 hexadecimal digits (80--84 bits) of all six constants at bit offset $6\times 10^{12}$ (decimal depth equivalent $\approx 1.806\times 10^{12}$) across two independent 5-trillion-operation passes in $80.10\,\text{min}$ total, using \textbf{32\,KB constant VRAM}, \textbf{0\,Bytes scratch disk}, and \textbf{0.1083\,kWh} of GPU energy---corresponding to an electricity cost of approximately \textbf{\$0.016} (at \$0.15/kWh) and sustained efficiency of \textbf{25.65\,million 64-bit modular exponentiations per Joule}. A companion 400-billionth-bit $\pi$ extraction verifies 27 hex digits (108 bits) in $118.13\,\text{s}$ ($0.0028\,\text{kWh}$). We highlight a stark \textbf{verification-cost asymmetry} ($>4{,}800\times$ wall-time ratio): while producing the 10-trillion-operation sealed record takes $80.10\,\text{min}$ on a consumer GPU, any third party can audit all 203+203 resumable checkpoints, exact $\mathbb{Q}$-rational identities, modulo-1 linear consistency, and 10/10 cryptographic SHA-256 seals on an ordinary CPU in under one second. We clearly distinguish $O(1)$-memory isolated digit extraction from sequential full-expansion computation, and provide full open-audit artifacts at \url{https://github.com/Lexovian/werrpi}.
+
+\vspace{4pt}
+\noindent\textbf{JEL Classification:} C63 (Computational Techniques; Simulation Modeling); C88 (Other Computer Software); O33 (Technological Change: Choices and Consequences); Q40 (Energy: General).\\
+\noindent\textbf{Keywords:} High-performance computing economics; energy-efficient algorithms; GPU architecture; scientific reproducibility; zero-trust cryptographic audit; BBP digit extraction; 128-bit fixed-point arithmetic.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Compute Economics and Reproducibility in Scientific Software}
+\label{sec:intro}
+
+Across computational mathematics, cryptography, and scientific simulation, benchmark milestones frequently demand multi-terabyte memory clusters, specialized enterprise accelerators, and megawatt-hour electricity budgets. This concentration creates two structural barriers for the broader research ecosystem: (i) \emph{accessibility barriers}, preventing independent laboratories, universities, and students from participating in extreme-scale verification; and (ii) \emph{auditability barriers}, where third parties must trust published results because independent replication is economically prohibitive.
+
+Isolated digit extraction via Bailey--Borwein--Plouffe (BBP)~\cite{bailey1997rapid} and Bellard~\cite{bellard1997formula} formulas offers a natural testbed for studying how algorithmic co-design reshapes compute economics. Unlike sequential Chudnovsky expansions---which compute and store every digit from $1$ to $N$ at $O(N)$ RAM and disk cost---BBP-type spigots jump directly to bit offset $b$ in $O(1)$ space and $O(b\log b)$ operations~\cite{bailey2005experimental,sze2010two,karrels2013cuda}. However, running deep isolated extractions at $b \ge 10^{12}$ bits on widely available consumer GPUs hits a steep hardware-software mismatch: consumer architectures such as NVIDIA Ada Lovelace (\texttt{SM 8.9}) throttle IEEE-754 double-precision (\texttt{FP64}) pipelines to $1{:}64$ relative to integer/FP32 throughput~\cite{nvidia2022ada}. Standard \texttt{double} (53-bit) loses reliability past $10^{10}$ hex digits, while double-double (106-bit)~\cite{dekker1971floating} stalls on the $1{:}64$ FP64 bottleneck.
+
+This SSRN working paper edition examines the \textbf{architectural, energetic, and economic dimensions} of our open-source \textbf{WERR-Log6 / WERR-Pi} engine (\texttt{Lexovian/werrpi}), complementing our canonical Zenodo/arXiv technical preprint with an explicit analysis of energy-per-trillion-operations, hardware democratization, and zero-trust verification economics.
+
+\paragraph{Scope Clarity.}
+WERR-Log6 and WERR-Pi perform \emph{isolated} BBP-type digit extraction (yielding 20--27 verified hexadecimal digits at a targeted bit depth in $O(1)$ memory), not sequential full-expansion generation of all preceding digits.
+
+% ============================================================================
+\section{Architectural Co-Design: Shared-Basis Folding and Zero-FP64 Arithmetic}
+\label{sec:design}
+
+Two complementary software-engineering innovations drive both the throughput gain ($1{,}995\times$ over 32-thread Python; $4.0\times$ over 106-bit FP64 double-double CUDA) and the $6\times$ workload amortization across constants:
+
+\paragraph{1. Four-Basis Algebraic Folding ($\frac{5}{6}b$ ModExps for Six Constants).}
+From the Mercator series at power-of-two rational arguments $1/4, 1/8, 1/16$, we define four base-2 BBP basis sums:
+$A = \ln(4/3) = A_{\mathrm{odd}} + F_D$, $D = \ln(16/15) = 2F_D$, $B = \ln(9/8) = S_{8,\mathrm{odd}} - S_{8,\mathrm{even}}$, and $C = \ln(8/7) = S_{8,\mathrm{odd}} + S_{8,\mathrm{even}}$.
+Exact rational factorization in $\mathbb{Q}_{>0}$ recovers all six fundamental natural logarithms simultaneously:
+\begin{align}
+  \ln 2 &= 2A + B, & \ln 3 &= 3A + 2B, & \ln 5 &= 5A + 2B - D, \nonumber\\
+  \ln 6 &= 5A + 3B, & \ln 7 &= 6A + 3B - C, & \ln 10 &= 7A + 3B - D.
+\end{align}
+Because \texttt{F\_D} ($0.25\,b$ ops) supplies both $D/2$ and $D = (F_D \ll 1)$ for free, and \texttt{B\&C} ($0.333\,b$ ops) computes $2^{b-3k}/k \bmod 1$ once per index before splitting by $k \bmod 2$ into $S_{8,\mathrm{odd}}$ and $S_{8,\mathrm{even}}$, three fused kernels (\texttt{A\_odd}, \texttt{F\_D}, \texttt{B\&C}) extract all six constants in $\frac{5}{6}b$ modular exponentiations instead of six independent sweeps (Figure~\ref{fig:ssrn_arch}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{Shared-basis 4-sum algebraic folding and Zero-FP64 128-bit CUDA pipeline in \textbf{WERR-Log6}. Three fused PTX kernels execute $5.0\times 10^{12}$ modular exponentiations in $32\,\text{KB}$ constant VRAM to extract six logarithms simultaneously at the 6-trillionth bit.}
+  \label{fig:ssrn_arch}
+\end{figure}
+
+\paragraph{2. Eliminating FP64 and 64-Bit Integer Division (\texttt{v4.1}).}
+Inside the inner loop of every kernel (\texttt{werrpi/log6\_cuda.py}, \texttt{werrpi/cuda\_driver.py}), we eliminate both throttled FP64 units and software-emulated 64-bit integer divisions (\texttt{/}, \texttt{\%}):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{128-Bit Fixed-Point Wrap-Around Accumulation (\texttt{u64 hi, lo}):} Represents fractional parts in $[0,1)$ as $\lfloor x\cdot 2^{128}\rfloor$, implementing exact modulo-1 addition in branchless unsigned integer arithmetic with 128-bit resolution.
+  \item \textbf{Unified M\"oller--Granlund Reciprocal (\texttt{invert\_norm64})~\cite{moller2011improved}:} Computes one normalized 64-bit reciprocal per odd denominator from an FP32 seed (\texttt{\_\_frcp\_rn}) plus two INT64 Newton steps, and reuses it for \emph{both} Montgomery seeding and exact 128-bit quotient generation (\texttt{div128\_with\_v}).
+  \item \textbf{Top-5-Bit Seeded Montgomery (\texttt{pow2\_mod\_odd\_v4})~\cite{montgomery1985modular}:} Seeds the top 5 exponent bits directly via the existing reciprocal, skipping five initial modular squarings/doublings per term for free.
+\end{itemize}
+On identical RTX~4060 Laptop hardware (Figure~\ref{fig:ssrn_evo}), this removes the $1{:}64$ FP64 bottleneck completely, achieving $399.1\,\text{M}$ Bellard terms/s ($4.0\times$ faster than 106-bit FP64 double-double while gaining 22 bits of precision).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_evolution_speedup.pdf}
+  \caption{Measured architectural progression (\texttt{v0} $\to$ \texttt{v4.1}) on an RTX~4060 Laptop GPU + Intel Core i9-13900HX. Zero-FP64 128-bit \texttt{v4.1} achieves Pareto optimality in both precision (128~bits) and latency ($1.002\,\text{s}$ at \texttt{hex\_pos} $= 10^9$).}
+  \label{fig:ssrn_evo}
+\end{figure}
+
+% ============================================================================
+\section{Sealed Empirical Benchmarks (6T-Bit and 400B-Bit)}
+\label{sec:results}
+
+Two completely independent passes (primary at \texttt{hex\_pos} $= 1.5\times 10^{12}$, $b = 6\times 10^{12}$, decimal depth equivalent $\approx 1.806\times 10^{12}$; and shifted$+1$ at $b = 6\times 10^{12} + 4$) were executed on a single consumer laptop (RTX~4060 Laptop GPU, \texttt{SM 8.9}, 3{,}072 CUDA cores) while logging 2{,}306 continuous NVML telemetry samples. Table~\ref{tab:ssrn_digits} summarizes all independently verified hexadecimal windows across six logarithms and the companion 400-billionth-bit $\pi$ Bellard run.
+
+\begin{table}[t]
+\centering
+\caption{Independently verified isolated hexadecimal windows extracted on a single consumer laptop GPU (confirmed by independent shifted$+1$ sweeps and 5-layer zero-trust audit).}
+\label{tab:ssrn_digits}
+\small
+\begin{tabular}{@{}l c l c c@{}}
+\toprule
+\textbf{Constant} & \textbf{Bit Offset ($b$)} & \textbf{Verified Hex Window (0-based)} & \textbf{Precision} & \textbf{Basis / Formula} \\
+\midrule
+$\ln(2)$  & $6.0\times 10^{12}$ & \texttt{DE88285F7D8234FF4CF79} & 21 hex (84 bits) & $2A + B$ \\
+$\ln(3)$  & $6.0\times 10^{12}$ & \texttt{7DEE7C6BAD525E1C7B74}  & 20 hex (80 bits) & $3A + 2B$ \\
+$\ln(5)$  & $6.0\times 10^{12}$ & \texttt{CB1CE342860B2340DFF32} & 21 hex (84 bits) & $5A + 2B - D$ \\
+$\ln(6)$  & $6.0\times 10^{12}$ & \texttt{5C76A4CB2AD4931BC86C8} & 21 hex (84 bits) & $5A + 3B$ \\
+$\ln(7)$  & $6.0\times 10^{12}$ & \texttt{88A93D54744EB2500001}  & 20 hex (80 bits) & $6A + 3B - C$ \\
+$\ln(10)$ & $6.0\times 10^{12}$ & \texttt{A9A50BA2038D58402CEA}  & 20 hex (80 bits) & $7A + 3B - D$ \\
+\midrule
+$\pi$     & $4.0\times 10^{11}$ & \texttt{9C381872D27596F81D0E48B95A6} & 27 hex (108 bits) & Bellard 7-term \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Compute Economics, Energy Accounting, and Verification Asymmetry}
+\label{sec:economics}
+
+To evaluate the practical resource footprint of high-precision computation on consumer hardware, Table~\ref{tab:economics} translates our 2{,}306 measured NVML telemetry samples into energy, operational electricity cost, memory footprint, and verification-asymmetry metrics (visualized in Figure~\ref{fig:ssrn_tele}).
+
+\begin{table}[t]
+\centering
+\caption{Measured compute economics, energy accounting, and verification-cost asymmetry for the sealed 6T-bit WERR-Log6 and 400B-bit $\pi$ runs on a single consumer laptop (RTX~4060 Laptop GPU). Electricity cost is evaluated transparently at a reference residential/academic rate of \$0.15/kWh.}
+\label{tab:economics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+\textbf{Economic / Resource Metric} & \textbf{WERR-Log6 (6T-Bit, 2 Passes)} & \textbf{WERR-Pi (400B-Bit, 2 Passes)} & \textbf{CPU 3rd-Party Audit} \\
+\midrule
+Total ModExp + Div128 Ops & $10.000\times 10^{12}$ (6 constants) & $5.600\times 10^{11}$ ($\pi$) & Re-sum + SHA-256 + $\mathbb{Q}$ proof \\
+Wall-Clock Runtime & $80.10\,\text{min}$ ($4{,}806.26\,\text{s}$) & $3.94\,\text{min}$ ($236.49\,\text{s}$) & \textbf{$<1.0\,\text{s}$} ($>4{,}800\times$ faster) \\
+Sustained Power / Util & $81.11\,\text{W}$ avg ($99.95\%$ util) & $85.69\,\text{W}$ avg ($99.65\%$ util) & Standard CPU (no GPU) \\
+Total Energy Consumed & \textbf{0.1083\,kWh} ($390\,\text{kJ}$) & \textbf{0.0056\,kWh} ($20.3\,\text{kJ}$) & $<10^{-5}\,\text{kWh}$ \\
+Energy Efficiency & \textbf{25.65\,M ops/Joule} & \textbf{27.64\,M ops/Joule} & N/A (verification) \\
+Est.\ Direct Electricity (\$0.15/kWh) & \textbf{\$0.0162} ($\approx 0.27$\,cents/constant) & \textbf{\$0.00084} & $<\$0.000002$ \\
+Constant Memory Footprint & \textbf{32\,KB VRAM} ($O(1)$) & \textbf{32\,KB VRAM} ($O(1)$) & $<50\,\text{MB}$ RAM \\
+Scratch Disk Footprint & \textbf{0\,Bytes} & \textbf{0\,Bytes} & $72\,\text{KB}$ JSONL checkpoints \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_telemetry_energy.pdf}
+  \caption{\textbf{(a)} Measured per-chunk rate across all 40B Bellard terms (\texttt{pos0} vs.\ \texttt{pos1}); shorter tail exponents lift throughput by $\approx 15\%$. \textbf{(b)} Sustained throughput and energy efficiency (25.5--27.7\,M modexps/s/W) across 2{,}306 NVML samples.}
+  \label{fig:ssrn_tele}
+\end{figure}
+
+Three economic takeaways emerge directly from Table~\ref{tab:economics}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Sub-Two-Cent Multi-Trillion-Bit Extraction:} Delivering 10~trillion 64-bit modular exponentiations and 128-bit divisions across two full verification passes consumed $0.1083\,\text{kWh}$ ($\approx\$0.0162$ at \$0.15/kWh)---roughly \textbf{0.27 cents per independently verified 6-trillionth-bit constant}, with zero cloud rental fees and zero high-capacity NVMe scratch wear.
+  \item \textbf{Hardware Democratization via Software Co-Design:} Rather than requiring enterprise FP64 data-center GPUs (which carry $10\times$--$30\times$ capital-expenditure premiums over consumer laptops), mapping 128-bit fixed-point arithmetic onto ubiquitous consumer INT32/INT64 pipelines unlocks $>25\,\text{M}$ ops/Joule on standard educational or personal laptops.
+  \item \textbf{Zero-Trust Verification Asymmetry ($>4{,}800\times$):} Scientific trust scales when verification is orders of magnitude cheaper than generation. By persisting 203+203 resumable 128-bit JSONL checkpoints ($31.6\,\text{KB}$ per pass) and sealing all 10 artifacts under SHA-256 (\texttt{WERRPI\_SEAL\_MANIFEST.json}), any reviewer or automated CI pipeline can verify partition completeness, exact $\mathbb{Q}$-rational identities, modulo-1 linear consistency ($\ln 2 + \ln 3 \equiv \ln 6$, $\ln 2 + \ln 5 \equiv \ln 10$, $0\,\text{ULP}$), shifted$+1$ overlap, and 10/10 cryptographic hashes in under $1\,\text{s}$ without owning a GPU (Figure~\ref{fig:ssrn_ver}). On any CUDA GPU, Layer~2 additionally verifies 9/9 random-depth slices (start, midpoint, tail) bit-for-bit (128/128 bits) against pure Python \texttt{pow()}.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_precision_verification.pdf}
+  \caption{\textbf{(a)} 128-bit accumulator budget across all six 6T-bit logarithms (80--84 verified bits) and 400B-bit $\pi$ (108 verified bits). \textbf{(b)} Five-layer zero-trust verification protocol; CPU-only layers run continuously in $<1\,\text{s}$ via GitHub Actions CI.}
+  \label{fig:ssrn_ver}
+\end{figure}
+
+% ============================================================================
+\section{Governance, Limitations, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Licensing and Open-Audit Governance.}
+To balance open scientific reproducibility with sustainable engineering protection, the \texttt{Lexovian/werrpi} repository is published under Business Source License~1.1 (\texttt{BSL-1.1}) under the corporate stewardship of \textbf{ITouch Bili\c{s}im Sistemleri Ltd.\ \c{S}ti.} (\c{C}ukurova University Technopark, Adana, T\"urkiye), converting automatically to Apache License~2.0 on \texttt{2030-01-01}. Academic research, peer review, educational use, independent verification, and open-access preprint archiving are 100\% free, while commercial SaaS/API or proprietary production deployment requires a written enterprise license. All 10 SHA-256 sealed artifacts are protected across operating systems via \texttt{.gitattributes -text} and audited automatically in GitHub Actions CI (Python 3.11 \& 3.12).
+
+\paragraph{Limitations and Future Research.}
+Isolated BBP-type extraction complements rather than replaces sequential FFT/Chudnovsky expansions when complete digit streams are required. Moving beyond $10^{15}$-bit (quadrillion-bit) depths will motivate wider fixed-point accumulators, machine-checked arithmetic bounds, cross-architecture GPU energy profiling, and generalized multi-constant basis folding---directions reserved for future journal-length research.
+
+\paragraph{Conclusion.}
+WERR-Log6 / WERR-Pi demonstrates that careful algorithmic and architectural co-design---combining algebraic basis folding with Zero-FP64 128-bit fixed-point CUDA arithmetic and lightweight JSONL cryptographic checkpointing---brings verified 6-trillionth-bit mathematical computation down to $32\,\text{KB}$ VRAM, $0.1083\,\text{kWh}$ ($\approx\$0.016$), and sub-second CPU-only third-party auditability on a single consumer laptop.
+
+\section*{Acknowledgments}
+Supported by \textbf{ITouch Systems} (ITouch Bili\c{s}im Sistemleri Ltd.\ \c{S}ti., \c{C}ukurova University Technopark, Adana, T\"urkiye) and \textbf{Bekirhan Da\u{g}l\i} (Partner, ITouch Systems). Full source code, 10 SHA-256 sealed benchmark files, and automated verification scripts: \url{https://github.com/Lexovian/werrpi}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
