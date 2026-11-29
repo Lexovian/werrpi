@@ -4,6 +4,14 @@ message: "If you use this software, sealed checkpoints, or verification scripts 
 type: software
 version: "1.0.1"
 date-released: "2026-11-29"
+doi: "10.5281/zenodo.24655507"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24655507"
+    description: "Zenodo version 1.0.1 record DOI"
+  - type: doi
+    value: "10.5281/zenodo.24655506"
+    description: "Zenodo Concept DOI (all versions)"
 license: "BSL-1.1"
 license-url: "https://github.com/Lexovian/werrpi/blob/main/LICENSE"
 repository-code: "https://github.com/Lexovian/werrpi"

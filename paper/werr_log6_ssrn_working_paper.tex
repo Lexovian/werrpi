@@ -198,7 +198,7 @@ Three economic takeaways emerge directly from Table~\ref{tab:economics}:
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig4_precision_verification.pdf}
+  \includegraphics[width=0.93\textwidth]{figures/fig4_precision_verification.pdf}
   \caption{\textbf{(a)} 128-bit accumulator budget across all six 6T-bit logarithms (80--84 verified bits) and 400B-bit $\pi$ (108 verified bits). \textbf{(b)} Five-layer zero-trust verification protocol; CPU-only layers run continuously in $<1\,\text{s}$ via GitHub Actions CI.}
   \label{fig:ssrn_ver}
 \end{figure}
@@ -217,7 +217,7 @@ Isolated BBP-type extraction complements rather than replaces sequential FFT/Chu
 WERR-Log6 / WERR-Pi demonstrates that careful algorithmic and architectural co-design---combining algebraic basis folding with Zero-FP64 128-bit fixed-point CUDA arithmetic and lightweight JSONL cryptographic checkpointing---brings verified 6-trillionth-bit mathematical computation down to $32\,\text{KB}$ VRAM, $0.1083\,\text{kWh}$ ($\approx\$0.016$), and sub-second CPU-only third-party auditability on a single consumer laptop.
 
 \section*{Acknowledgments}
-Supported by \textbf{ITouch Systems} (ITouch Bili\c{s}im Sistemleri Ltd.\ \c{S}ti., \c{C}ukurova University Technopark, Adana, T\"urkiye) and \textbf{Bekirhan Da\u{g}l\i} (Partner, ITouch Systems). Full source code, 10 SHA-256 sealed benchmark files, and automated verification scripts: \url{https://github.com/Lexovian/werrpi}.
+Supported by \textbf{ITouch Systems} (ITouch Bili\c{s}im Sistemleri Ltd.\ \c{S}ti., \c{C}ukurova University Technopark, Adana, T\"urkiye) and \textbf{Bekirhan Da\u{g}l\i} (Partner, ITouch Systems). Full source code, 10 SHA-256 sealed benchmark files, and automated verification scripts: \url{https://github.com/Lexovian/werrpi}. Companion canonical Zenodo archive: \href{https://doi.org/10.5281/zenodo.24655507}{DOI: 10.5281/zenodo.24655507} (Concept DOI: \href{https://doi.org/10.5281/zenodo.24655506}{10.5281/zenodo.24655506}).
 
 \bibliographystyle{plain}
 \bibliography{references}

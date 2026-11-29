@@ -3,6 +3,8 @@
 **Tek Bir Tüketici Laptopunda 6 Trilyonuncu Bitte 6 Temel Doğal Logaritmanın (ve 400 Milyarıncı Bitte $\pi$'nin) Ortak Tabanlı 128-Bit Sabit Noktalı GPU Çıkarımı**
 
 [![CI & Sıfır-Güven Denetimi](https://github.com/Lexovian/werrpi/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexovian/werrpi/actions/workflows/ci.yml)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655507.svg)](https://doi.org/10.5281/zenodo.24655507)
+[![Concept DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.24655506-0077B5.svg)](https://doi.org/10.5281/zenodo.24655506)
 [![Lisans: BSL-1.1 | ITouch Systems](https://img.shields.io/badge/Lisans-BSL--1.1%20%7C%20ITouch%20Systems-0A66C2.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![CUDA PTX sm_89](https://img.shields.io/badge/CUDA-PTX%20128--bit%20Sabit--Nokta-76B900.svg)](werrpi/log6_cuda.py)
@@ -79,5 +81,5 @@ Bu depo, **ITOUCH BİLİŞİM SİSTEMLERİ MÜHENDİSLİK DANIŞMANLIK SANAYİ V
 Detaylı Türkçe mühendislik raporu: [`docs/WERRPI_MASTER_REPORT_TR.md`](docs/WERRPI_MASTER_REPORT_TR.md) · Mühürlü sertifika: [`docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md`](docs/WERR_LOG6_6TBIT_RECORD_CERTIFICATE.md)
 
 **Akademik Preprint & Çalışma Kağıtları:**
-* **Kanonik Preprint (Zenodo / arXiv `cs.MS`, `cs.DC` — 7 sayfa, 4 vektörel figür):** [`paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf)
+* **Kanonik Preprint (Zenodo: [`10.5281/zenodo.24655507`](https://zenodo.org/records/24655507) · Concept DOI: [`10.5281/zenodo.24655506`](https://doi.org/10.5281/zenodo.24655506) · arXiv `cs.MS`, `cs.DC` — 7 sayfa, 4 vektörel figür):** [`paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf)
 * **SSRN Working Paper Sürümü (CompSciRN / EngRN / Hesaplama Ekonomisi — 5 sayfa):** [`paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf)

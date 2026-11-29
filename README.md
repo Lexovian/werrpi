@@ -3,6 +3,8 @@
 **Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit (and $\pi$ at the 400-Billionth Bit) on a Single Consumer Laptop**
 
 [![CI & Zero-Trust Audit](https://github.com/Lexovian/werrpi/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexovian/werrpi/actions/workflows/ci.yml)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655507.svg)](https://doi.org/10.5281/zenodo.24655507)
+[![Concept DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.24655506-0077B5.svg)](https://doi.org/10.5281/zenodo.24655506)
 [![License: BSL-1.1 | ITouch Systems](https://img.shields.io/badge/License-BSL--1.1%20%7C%20ITouch%20Systems-0A66C2.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![CUDA PTX sm_89](https://img.shields.io/badge/CUDA-PTX%20128--bit%20Fixed--Point-76B900.svg)](werrpi/log6_cuda.py)
@@ -93,7 +95,7 @@ python -m werrpi --hex-pos 1000 --digits 20 --verify
 | [`docs/WERRPI_MASTER_REPORT_TR.md`](docs/WERRPI_MASTER_REPORT_TR.md) | Comprehensive Turkish engineering & mathematics report |
 | [`scripts/ci_verify_cpu.py`](scripts/ci_verify_cpu.py) | 4-layer CPU-only zero-trust audit (runs in GitHub Actions CI) |
 | [`scripts/independent_audit_6tbit.py`](scripts/independent_audit_6tbit.py) | Full 5-layer GPU + pure-Python zero-trust audit |
-| [`paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf) | Canonical 7-page preprint PDF (Zenodo / arXiv `cs.MS`, `cs.DC`) + LaTeX source & 4 vector figures |
+| [`paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_Preprint_v1.0.1.pdf) | Canonical 7-page preprint PDF ([Zenodo `10.5281/zenodo.24655507`](https://zenodo.org/records/24655507) / arXiv `cs.MS`, `cs.DC`) + LaTeX source & 4 vector figures |
 | [`paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf`](paper/WERR_Log6_6Tbit_SSRN_Working_Paper_v1.0.1.pdf) | 5-page SSRN Working Paper edition (CompSciRN / EngRN / Compute Economics) |
 | [`scripts/generate_preprint_figures.py`](scripts/generate_preprint_figures.py) | Reproducible generator for all 4 vector publication figures from sealed artifacts |
 
@@ -125,7 +127,9 @@ Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff
   version      = {1.0.1},
   year         = {2026},
   month        = nov,
-  publisher    = {ITouch Systems / GitHub},
-  url          = {https://github.com/Lexovian/werrpi}
+  publisher    = {Zenodo / ITouch Systems},
+  doi          = {10.5281/zenodo.24655507},
+  note         = {Concept DOI: 10.5281/zenodo.24655506},
+  url          = {https://doi.org/10.5281/zenodo.24655507}
 }
 ```
